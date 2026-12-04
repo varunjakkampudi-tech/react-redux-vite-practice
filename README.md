@@ -4,7 +4,7 @@ A small React and Vite playground for comparing local state, Context, and Redux 
 
 ## Run it locally
 
-Use Node.js 22.13+ on the 22.x line, or Node.js 24+, with npm. The versions below are resolved from the committed lockfile.
+Use Node.js 22.13+ on the 22.x line, or Node.js 24+, with npm. The committed lockfile pins the dependency versions.
 
 ```sh
 npm ci
