@@ -1,4 +1,3 @@
-import { useState } from 'react'
 import Counter from './components/counter/counter'
 import Login from './components/login/login'
 import CounterProvider from './context/CounterProvider'
