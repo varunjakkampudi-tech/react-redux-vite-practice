@@ -17,7 +17,8 @@ Open the URL printed by Vite. Start with **Increment** and **decrement**: the Co
 | --- | --- |
 | `npm run build` | Create the production bundle in `dist/`. |
 | `npm run preview` | Serve the built bundle locally. Run the build first. |
-| `npm run lint` | Check the source with ESLint. There is no automated test script in this repo. |
+| `npm run lint` | Check the source with ESLint. |
+| `npm test` | Exercise the configured Redux store and counter actions. |
 
 ## How state flows
 

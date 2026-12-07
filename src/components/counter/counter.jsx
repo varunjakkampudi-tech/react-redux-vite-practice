@@ -1,5 +1,5 @@
 import { useCallback, useContext, useEffect, useLayoutEffect, useMemo, useReducer, useRef, useState } from "react";
-import { counterContext } from "../../context/CounterProvider";
+import { counterContext } from "../../context/counterContext";
 import { fetchData } from "../../services/fetchData";
 import useFetchdata from "../../hooks/useFetchdata";
 import { useSelector, useDispatch } from 'react-redux';
@@ -7,13 +7,17 @@ import { increment as incrementAction, decrement as decrementAction } from "../.
 
 const expensiveValue = (count) => {
     console.log("[useMemo] expensiveValue running...");
-    for (let i = 0; i < 1000000 * count ; i++) {}
+    for (let i = 0; i < 1000000 * count ; i++) {
+        // Intentionally empty: simulate synchronous work for the memo demo.
+    }
     return count * 2;
 }
 
 const expensiveFunction = (count) => {
     console.log("[useCallback] expensiveFunction created...");
-    for (let i = 0; i < 1000000 * count ; i++) {}
+    for (let i = 0; i < 1000000 * count ; i++) {
+        // Intentionally empty: simulate synchronous work for the callback demo.
+    }
     return function () {
         console.log("Callback invoked with count:", count);
     };
@@ -37,7 +41,7 @@ const Counter = () => {
     const url = `https://jsonplaceholder.typicode.com/todos/${id}`;
     const [apiData, setApiData] = useState([]);
     const data = useFetchdata(url);
-    const [state, dispatcher] = useReducer(reducer, { count: 0});
+    const [, dispatcher] = useReducer(reducer, { count: 0});
     const dispatch = useDispatch();
     const reduxCount = useSelector((state) => state.counter.count);
 
@@ -86,7 +90,7 @@ const Counter = () => {
             });
         };
         loadData();
-    }, [id]);
+    }, [url]);
 
     useLayoutEffect(() => {
         const height = inputElement.current.getBoundingClientRect();
