@@ -1,6 +1,5 @@
-import { useCallback, useContext, useEffect, useLayoutEffect, useMemo, useReducer, useRef, useState } from "react";
+import { useCallback, useContext, useLayoutEffect, useMemo, useReducer, useRef, useState } from "react";
 import { counterContext } from "../../context/counterContext";
-import { fetchData } from "../../services/fetchData";
 import useFetchdata from "../../hooks/useFetchdata";
 import { useSelector, useDispatch } from 'react-redux';
 import { increment as incrementAction, decrement as decrementAction } from "../../store/counterSlice";
@@ -39,8 +38,8 @@ const Counter = () => {
     const [id, setId] = useState(1);
     const inputElement = useRef(null);
     const url = `https://jsonplaceholder.typicode.com/todos/${id}`;
-    const [apiData, setApiData] = useState([]);
-    const data = useFetchdata(url);
+    const [attempt, setAttempt] = useState(0);
+    const { status, todo } = useFetchdata(url, attempt);
     const [, dispatcher] = useReducer(reducer, { count: 0});
     const dispatch = useDispatch();
     const reduxCount = useSelector((state) => state.counter.count);
@@ -82,16 +81,6 @@ const Counter = () => {
         dispatch(decrementAction());
     }
 
-    useEffect(() => {
-        const loadData = async () => {
-            const data = await fetchData(url);
-            setApiData((prev) => {
-                return [...prev, data];
-            });
-        };
-        loadData();
-    }, [url]);
-
     useLayoutEffect(() => {
         const height = inputElement.current.getBoundingClientRect();
         console.log(height);
@@ -108,17 +97,18 @@ const Counter = () => {
             <button onClick={getAPIData}>Fetch API Data</button>
             <button onClick={() => callBackFunction()()}>Run Callback</button>
             <h2>Memoized Value (count * 2): {memoValue}</h2>
-            <ul>
-                {apiData.map((data) => {
-                    return <li key={data.id}>{data.userID} - {data.title}</li>;
-                })}
-            </ul>
-            <h1>====================================================================</h1>
-            <ul>
-                {data.map((data) => {
-                    return <li key={data.id}>{data.userID} - {data.title}</li>;
-                })}
-            </ul>
+            <section aria-label="Sample todo">
+                <p role="status">
+                    {status === "loading" ? "Loading sample todo..." :
+                        status === "success" ? `User ${todo.userId}: ${todo.title}` : ""}
+                </p>
+                {status === "error" ? (
+                    <>
+                        <p role="alert">Could not load the sample todo.</p>
+                        <button onClick={() => setAttempt((value) => value + 1)}>Retry todo</button>
+                    </>
+                ) : null}
+            </section>
         </div>
     </>
     );
