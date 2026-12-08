@@ -1,20 +1,31 @@
-import { fetchData } from "../services/fetchData";
-import { useState, useEffect } from "react";
+import { useEffect, useState } from "react";
+import { fetchData } from "../services/fetchData.js";
 
-const useFetchdata = (url) => {
-    const [apiData, setApiData] = useState([]);
+export default function useFetchdata(url, attempt) {
+    const [result, setResult] = useState(null);
 
     useEffect(() => {
-        const loadData = async () => {
-            const data = await fetchData(url);
-            setApiData((prev) => {
-                return [...prev, data];
-            });
-        };
-        loadData();
-    }, [url]);
+        const controller = new AbortController();
+        const { signal } = controller;
 
-    return apiData;
+        async function load() {
+            try {
+                const todo = await fetchData(url, { signal });
+                if (!signal.aborted) {
+                    setResult({ url, attempt, status: "success", todo });
+                }
+            } catch {
+                if (!signal.aborted) {
+                    setResult({ url, attempt, status: "error" });
+                }
+            }
+        }
+
+        void load();
+        return () => controller.abort();
+    }, [url, attempt]);
+
+    return result?.url === url && result.attempt === attempt
+        ? result
+        : { status: "loading" };
 }
-
-export default useFetchdata;
