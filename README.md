@@ -18,7 +18,7 @@ Open the URL printed by Vite. Start with **Increment** and **decrement**: the Co
 | `npm run build` | Create the production bundle in `dist/`. |
 | `npm run preview` | Serve the built bundle locally. Run the build first. |
 | `npm run lint` | Check the source with ESLint. |
-| `npm test` | Exercise the Redux store and the todo fetch contract. |
+| `npm test` | Exercise the Redux store, todo fetch and demo session contracts. |
 
 ## How state flows
 
@@ -40,4 +40,4 @@ flowchart LR
 
 The app loads the first JSONPlaceholder todo on open. **Fetch API Data** advances to the next record; **Retry todo** retries the current record after a failure. Old requests are canceled when the selection changes. This panel needs internet access, but the counters still work offline. The [custom hook](src/hooks/useFetchdata.jsx) manages request state; the [fetch helper](src/services/fetchData.js) checks the response.
 
-The [login example](src/components/login/login.jsx) expects a separate server at `http://localhost:8000` providing `POST /auth` and `GET /profile`. This repository does not ship that server. The example stores the returned token in browser storage and writes it to the developer console. Use only throwaway credentials and test tokens; do not deploy this as an authentication flow.
+The [login example](src/components/login/login.jsx) expects a separate server at `http://localhost:8000` providing `POST /auth` and `GET /profile`. This repository does not ship that server. The example keeps its token in page memory only and never prints the token or raw profile. Reloading clears the session; offline and rejected requests display generic feedback. Use only throwaway credentials and test tokens; do not deploy this as an authentication flow.
