@@ -44,10 +44,6 @@ const Counter = () => {
     const dispatch = useDispatch();
     const reduxCount = useSelector((state) => state.counter.count);
 
-    const handleInputChange = () => {
-        console.log(inputElement.current.value);
-    }
-
     const testReducer = () => {
         dispatcher({ type: "increment" });
     }
@@ -89,7 +85,10 @@ const Counter = () => {
     return (
     <>
         <div>
-            <input type="text" ref={inputElement} onChange={handleInputChange} />
+            <label>
+                Ref measurement practice{" "}
+                <input type="text" ref={inputElement} />
+            </label>
             <h1>Counter1: {count.count}</h1>
             <h1>Redux Counter: {reduxCount}</h1>
             <button onClick={increment}>Increment</button>
