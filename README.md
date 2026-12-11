@@ -53,7 +53,7 @@ flowchart LR
 
 ## API demos and limits
 
-The app loads the first JSONPlaceholder todo on open. **Fetch API Data** advances to the next record; **Retry todo** retries the current record after a failure. Old requests are canceled when the selection changes. This panel needs internet access, but the counters still work offline. The [custom hook](src/hooks/useFetchdata.jsx) manages request state; the [fetch helper](src/services/fetchData.js) checks the response.
+The app loads the first JSONPlaceholder todo on open. **Fetch API Data** advances to the next record; **Retry todo** retries the current record after a failure. A request that takes more than 10 seconds is canceled and offers the same retry. Changing the selection cancels the previous request and starts a fresh deadline. This panel needs internet access, but the counters still work offline. The [custom hook](src/hooks/useFetchdata.jsx) manages request state; the [fetch helper](src/services/fetchData.js) checks the response.
 
 The [login example](src/components/login/login.jsx) expects a separate server at `http://localhost:8000` providing `POST /auth` and `GET /profile`. This repository does not ship that server. The example keeps its token in page memory only and never prints the token or raw profile. Reloading clears the session; offline and rejected requests display generic feedback. Use only throwaway credentials and test tokens; do not deploy this as an authentication flow.
 
