@@ -1,4 +1,5 @@
 import { useCallback, useContext, useLayoutEffect, useMemo, useReducer, useRef, useState } from "react";
+import { localCounterReducer } from "./localCounterReducer";
 import { counterContext } from "../../context/counterContext";
 import useFetchdata from "../../hooks/useFetchdata";
 import { useSelector, useDispatch } from 'react-redux';
@@ -22,17 +23,6 @@ const expensiveFunction = (count) => {
     };
 }
 
-const reducer = (state, action) => {
-    switch(action.type) {
-        case "increment":
-            return { count: state.count + 1 };
-        case "decrement":
-            return { count: state.count - 1 };
-        default:
-            return state;
-    }
-}
-
 const Counter = () => {
     const {count, setCount} = useContext(counterContext);
     const [id, setId] = useState(1);
@@ -40,13 +30,9 @@ const Counter = () => {
     const url = `https://jsonplaceholder.typicode.com/todos/${id}`;
     const [attempt, setAttempt] = useState(0);
     const { status, todo } = useFetchdata(url, attempt);
-    const [, dispatcher] = useReducer(reducer, { count: 0});
+    const [localCount, dispatchLocal] = useReducer(localCounterReducer, 0);
     const dispatch = useDispatch();
     const reduxCount = useSelector((state) => state.counter.count);
-
-    const testReducer = () => {
-        dispatcher({ type: "increment" });
-    }
 
     const callBackFunction = useCallback(() => {
         return expensiveFunction(count.count);
@@ -66,7 +52,7 @@ const Counter = () => {
         setCount((prev) => {
             return { count: prev.count + 1 };
         });
-        testReducer();
+        dispatchLocal({ type: "increment" });
         dispatch(incrementAction());
     }
 
@@ -74,6 +60,7 @@ const Counter = () => {
         setCount((prev) => {
             return { count: prev.count - 1 };
         });
+        dispatchLocal({ type: "decrement" });
         dispatch(decrementAction());
     }
 
@@ -91,6 +78,7 @@ const Counter = () => {
             </label>
             <h1>Counter1: {count.count}</h1>
             <h1>Redux Counter: {reduxCount}</h1>
+            <h1>Local reducer counter: {localCount}</h1>
             <button onClick={increment}>Increment</button>
             <button onClick={decrement}>decrement</button>
             <button onClick={getAPIData}>Fetch API Data</button>
