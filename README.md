@@ -55,7 +55,7 @@ flowchart LR
 
 ## API demos and limits
 
-The app loads the first JSONPlaceholder todo on open. **Fetch API Data** advances to the next record; **Retry todo** retries the current record after a failure. A request that takes more than 10 seconds is canceled and offers the same retry. Changing the selection cancels the previous request and starts a fresh deadline. This panel needs internet access, but the counters still work offline. The [custom hook](src/hooks/useFetchdata.jsx) manages request state; the [fetch helper](src/services/fetchData.js) checks the response.
+The app loads the first JSONPlaceholder todo on open. **Fetch API Data** advances to the next record; **Reload current todo** starts a new request for the same record, including after a failure. A request that takes more than 10 seconds is canceled. Changing the selection or reloading cancels the previous request and starts a fresh deadline. The reload button remains mounted so keyboard focus stays on it while the status changes. This panel needs internet access, but the counters still work offline. The [custom hook](src/hooks/useFetchdata.jsx) manages request state; the [fetch helper](src/services/fetchData.js) checks the response.
 
 The [login example](src/components/login/login.jsx) expects a separate server at `http://localhost:8000` providing `POST /auth` and `GET /profile`. This repository does not ship that server. The example keeps its token in page memory only and never prints the token or raw profile. Reloading clears the session; offline and rejected requests display generic feedback. Use only throwaway credentials and test tokens; do not deploy this as an authentication flow.
 
@@ -71,4 +71,4 @@ The [login example](src/components/login/login.jsx) expects a separate server at
 | [Todo request](src/services/fetchData.test.js) | Requests validate data and handle failures and forward the abort signal. |
 | [Demo session](src/services/demoAuth.test.js) | The local adapter requires a nonempty session token and does not return the raw profile. |
 
-For a browser smoke check, block `jsonplaceholder.typicode.com` and reload. The todo panel should report failure and offer **Retry todo**. The counter exercise should still work. Unblock the host and retry; that action retries the same todo rather than advancing the ID.
+For a browser smoke check, block `jsonplaceholder.typicode.com` and reload. The todo panel should report failure and keep **Reload current todo** available. The counter exercise should still work. Unblock the host, focus the reload button, and press Enter: the same todo loads again without advancing the ID, and focus stays on the button through loading and success.
