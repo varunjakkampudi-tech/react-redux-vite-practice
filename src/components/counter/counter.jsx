@@ -78,7 +78,9 @@ const Counter = () => {
             </label>
             <h1>Counter1: {count.count}</h1>
             <h1>Redux Counter: {reduxCount}</h1>
-            <h1>Local reducer counter: {localCount}</h1>
+            <p style={{ fontSize: "2em", fontWeight: "bold", marginBlock: "0.67em" }}>
+                Local reducer counter: {localCount}
+            </p>
             <button onClick={increment}>Increment</button>
             <button onClick={decrement}>decrement</button>
             <button onClick={getAPIData}>Fetch API Data</button>
