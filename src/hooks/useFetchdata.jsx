@@ -3,7 +3,7 @@ import { fetchData } from "../services/fetchData.js";
 
 const TODO_TIMEOUT_MS = 10_000;
 
-export default function useFetchdata(url, attempt) {
+export default function useFetchdata(id, attempt) {
     const [result, setResult] = useState(null);
 
     useEffect(() => {
@@ -11,18 +11,19 @@ export default function useFetchdata(url, attempt) {
         const { signal } = controller;
         const deadline = setTimeout(() => {
             controller.abort();
-            setResult({ url, attempt, status: "error" });
+            setResult({ id, attempt, status: "error" });
         }, TODO_TIMEOUT_MS);
 
         async function load() {
             try {
-                const todo = await fetchData(url, { signal });
+                const url = `https://jsonplaceholder.typicode.com/todos/${id}`;
+                const todo = await fetchData(url, { expectedId: id, signal });
                 if (!signal.aborted) {
-                    setResult({ url, attempt, status: "success", todo });
+                    setResult({ id, attempt, status: "success", todo });
                 }
             } catch {
                 if (!signal.aborted) {
-                    setResult({ url, attempt, status: "error" });
+                    setResult({ id, attempt, status: "error" });
                 }
             } finally {
                 clearTimeout(deadline);
@@ -34,9 +35,9 @@ export default function useFetchdata(url, attempt) {
             clearTimeout(deadline);
             controller.abort();
         };
-    }, [url, attempt]);
+    }, [id, attempt]);
 
-    return result?.url === url && result.attempt === attempt
+    return result?.id === id && result.attempt === attempt
         ? result
         : { status: "loading" };
 }
