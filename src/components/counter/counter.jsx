@@ -27,9 +27,8 @@ const Counter = () => {
     const {count, setCount} = useContext(counterContext);
     const [id, setId] = useState(1);
     const inputElement = useRef(null);
-    const url = `https://jsonplaceholder.typicode.com/todos/${id}`;
     const [attempt, setAttempt] = useState(0);
-    const { status, todo } = useFetchdata(url, attempt);
+    const { status, todo } = useFetchdata(id, attempt);
     const [localCount, dispatchLocal] = useReducer(localCounterReducer, 0);
     const dispatch = useDispatch();
     const reduxCount = useSelector((state) => state.counter.count);
