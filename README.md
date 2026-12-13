@@ -55,7 +55,7 @@ flowchart LR
 
 ## API demos and limits
 
-The app loads the first JSONPlaceholder todo on open. **Fetch API Data** advances to the next record; **Reload current todo** starts a new request for the same record, including after a failure. A request that takes more than 10 seconds is canceled. Changing the selection or reloading cancels the previous request and starts a fresh deadline. The reload button remains mounted so keyboard focus stays on it while the status changes. This panel needs internet access, but the counters still work offline. The [custom hook](src/hooks/useFetchdata.jsx) manages request state; the [fetch helper](src/services/fetchData.js) checks the response and rejects a record whose ID does not match the selection.
+The app loads the first JSONPlaceholder todo on open. **Fetch API Data** advances to the next record; **Reload current todo** starts a new request for the same record, including after a failure. A request that takes more than 10 seconds is canceled. Changing the selection or reloading cancels the previous request and starts a fresh deadline. The reload button stays mounted so keyboard focus stays on it while the status changes. The error region is present before the request settles; text is inserted into the existing alert on failure, rather than mounting an already-filled alert. This panel needs internet access, but the counters still work offline. The [custom hook](src/hooks/useFetchdata.jsx) manages request state; the [fetch helper](src/services/fetchData.js) checks the response and rejects a record whose ID does not match the selection.
 
 The [login example](src/components/login/login.jsx) expects a separate server at `http://localhost:8000` providing `POST /auth` and `GET /profile`. This repository does not ship that server. The example keeps its token in page memory only and never prints the token or raw profile. Reloading clears the session; offline and rejected requests display generic feedback. Use only throwaway credentials and test tokens; do not deploy this as an authentication flow.
 
@@ -66,6 +66,7 @@ The [login example](src/components/login/login.jsx) expects a separate server at
 
 | Test | Contract |
 | --- | --- |
+| [Counter status](src/components/counter/counter-status.test.js) | Server-rendered loading markup includes the existing empty error region. |
 | [Local reducer](src/components/counter/localCounterReducer.test.js) | Both directions and unknown actions retain independent local state semantics. |
 | [Counter store](src/store/counterstore.test.js) | Actions update the slice from its initial state. |
 | [Todo request](src/services/fetchData.test.js) | Requests validate data and handle failures and forward the abort signal. |
