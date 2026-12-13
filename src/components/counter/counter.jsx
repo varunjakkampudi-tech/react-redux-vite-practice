@@ -90,7 +90,9 @@ const Counter = () => {
                     {status === "loading" ? "Loading sample todo..." :
                         status === "success" ? `User ${todo.userId}: ${todo.title}` : ""}
                 </p>
-                {status === "error" && <p role="alert">Could not load the sample todo.</p>}
+                <div role="alert">
+                    {status === "error" && <p>Could not load the sample todo.</p>}
+                </div>
                 <button type="button" onClick={() => setAttempt((value) => value + 1)}>
                     Reload current todo
                 </button>
