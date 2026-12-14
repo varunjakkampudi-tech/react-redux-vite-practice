@@ -49,7 +49,7 @@ flowchart LR
 ```
 
 - [App entry](src/main.jsx) mounts [App](src/App.jsx), which installs the Redux provider and wraps the counter in its Context provider.
-- [Counter](src/components/counter/counter.jsx) shows all three independently owned counts, refs, and memoization. The expensive loops are deliberate teaching examples, not performance guidance.
+- [Counter](src/components/counter/counter.jsx) shows all three independently owned counts, refs, and memoization. The expensive loop in the memoized value is deliberate, not performance guidance. **Run Callback** shows the Context count from the last click. Increment or decrement, then run it again to see the latest count. `useCallback` caches the function reference between renders while the count is unchanged; each click still runs the function.
 - [Context provider](src/context/CounterProvider.jsx), [Redux store](src/store/counterstore.js), and [Redux slice](src/store/counterSlice.js) are the best starting points for comparing the two state models.
 - Entered form values and todo request state stay inside their components or hook. They are not routed through the Redux counter slice.
 
