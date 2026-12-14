@@ -13,19 +13,10 @@ const expensiveValue = (count) => {
     return count * 2;
 }
 
-const expensiveFunction = (count) => {
-    console.log("[useCallback] expensiveFunction created...");
-    for (let i = 0; i < 1000000 * count ; i++) {
-        // Intentionally empty: simulate synchronous work for the callback demo.
-    }
-    return function () {
-        console.log("Callback invoked with count:", count);
-    };
-}
-
 const Counter = () => {
     const {count, setCount} = useContext(counterContext);
     const [id, setId] = useState(1);
+    const [lastCallbackCount, setLastCallbackCount] = useState(null);
     const inputElement = useRef(null);
     const [attempt, setAttempt] = useState(0);
     const { status, todo } = useFetchdata(id, attempt);
@@ -33,9 +24,9 @@ const Counter = () => {
     const dispatch = useDispatch();
     const reduxCount = useSelector((state) => state.counter.count);
 
-    const callBackFunction = useCallback(() => {
-        return expensiveFunction(count.count);
-    }, [count]);
+    const runCallback = useCallback(() => {
+        setLastCallbackCount(count.count);
+    }, [count.count]);
 
     const memoValue = useMemo(() => {
         return expensiveValue(count.count);
@@ -83,7 +74,10 @@ const Counter = () => {
             <button onClick={increment}>Increment</button>
             <button onClick={decrement}>decrement</button>
             <button onClick={getAPIData}>Fetch API Data</button>
-            <button onClick={() => callBackFunction()()}>Run Callback</button>
+            <button type="button" onClick={runCallback}>Run Callback</button>
+            <p role="status" aria-label="Callback result">
+                {lastCallbackCount === null ? "" : `Callback ran with Context count ${lastCallbackCount}.`}
+            </p>
             <h2>Memoized Value (count * 2): {memoValue}</h2>
             <section aria-label="Sample todo">
                 <p role="status">
