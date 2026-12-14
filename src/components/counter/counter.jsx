@@ -82,7 +82,7 @@ const Counter = () => {
             <section aria-label="Sample todo">
                 <p role="status">
                     {status === "loading" ? "Loading sample todo..." :
-                        status === "success" ? `User ${todo.userId}: ${todo.title}` : ""}
+                        status === "success" ? `User ${todo.userId}: ${todo.title} (${todo.completed ? "Complete" : "Incomplete"})` : ""}
                 </p>
                 <div role="alert">
                     {status === "error" && <p>Could not load the sample todo.</p>}
