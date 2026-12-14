@@ -7,7 +7,7 @@ export async function fetchData(url, { expectedId, signal, request = fetch }) {
 
     const todo = await response.json();
     if (!Number.isInteger(todo?.id) || todo.id !== expectedId || !Number.isInteger(todo?.userId) ||
-        typeof todo.title !== "string") {
+        typeof todo.title !== "string" || typeof todo.completed !== "boolean") {
         throw new Error("Unexpected todo response");
     }
     return todo;

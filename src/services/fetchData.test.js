@@ -21,7 +21,7 @@ test("rejects a non-success response before trying to parse it", async () => {
 });
 
 test("rejects unexpected and invalid JSON", async () => {
-    for (const data of [{ ...todo, userId: undefined }, null, []]) {
+    for (const data of [{ ...todo, userId: undefined }, { ...todo, completed: undefined }, { ...todo, completed: "false" }, null, []]) {
         await assert.rejects(fetchData(url, { expectedId: 1, request: async () => Response.json(data) }),
             /Unexpected todo response/);
     }
